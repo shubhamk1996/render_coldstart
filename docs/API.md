@@ -1,6 +1,6 @@
 # SDK reference
 
-Import from `./src/index.js` in a source checkout; after npm publication, import from `api-health-monitor`. The TypeScript declarations are in `src/index.d.ts`.
+Import from `./src/index.js` in a source checkout; after npm publication, import from `api-health-monitor-kit`. The TypeScript declarations are in `src/index.d.ts`.
 
 | Export | Contract |
 |---|---|
