@@ -1,6 +1,6 @@
 # CLI reference
 
-Run `node bin/endpoint-monitor.js <command> --config <file> [--json]` from the repository. After npm publication and global installation, use `api-health-monitor <command> --config <file> [--json]`. `-c` aliases `--config`; `-h` or `--help` displays usage.
+Run `node bin/endpoint-monitor.js <command> --config <file> [--json]` from the repository. After npm publication and global installation, use `api-health-monitor-kit <command> --config <file> [--json]`. `-c` aliases `--config`; `-h` or `--help` displays usage.
 
 | Command | Behavior |
 |---|---|
