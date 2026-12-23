@@ -1,28 +1,6 @@
-import express from 'express'
-import axios from 'axios';
-
-const app = express()
-
-const url = "https://render-coldstart-ay0a.onrender.com"
-
-const interval = 30000;
-
-function reloadWebsite() {
-    axios.get(url).then((response) => {
-        console.log("website reloaded");
-    }).catch((error) => {
-        console.log("Error", error.message);
-    })
-}
-
-setInterval(reloadWebsite, interval);
-
-app.get("/", (req, res) => {
-    res.send("hello world")
-})
-
-const port = 4000;
-
-app.listen(port, () => {
-    console.log(`server is running on port ${port}`);
-})
+import {createServer} from 'node:http';
+import {createMonitor} from './src/index.js';
+const monitor=process.env.MONITOR_URL?createMonitor([{id:'configured',url:process.env.MONITOR_URL}],{onResult:r=>console.log(JSON.stringify(r))}):null;
+const server=createServer((req,res)=>{res.writeHead(req.url==='/'?200:404,{'content-type':'text/plain'});res.end(req.url==='/'?'hello world':'Not found');});
+server.listen(Number(process.env.PORT??4000),()=>monitor?.start());
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{monitor?.stop();server.close();});
