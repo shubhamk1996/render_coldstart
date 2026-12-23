@@ -15,7 +15,7 @@ for(const f of files)assert.ok(/^(src\/|bin\/|examples\/|docs\/|index\.js$|packa
 JS
 cd "$tmp"
 npm init -y >/dev/null
-npm install --ignore-scripts --no-audit --no-fund ./api-health-monitor-0.1.0.tgz
+npm install --ignore-scripts --no-audit --no-fund "./$(node -p 'JSON.parse(require("node:fs").readFileSync("pack.json","utf8"))[0].filename')"
 ./node_modules/.bin/api-health-monitor-kit --help
 ./node_modules/.bin/api-health-monitor-kit validate --config "$root/examples/config.json" --json
 node --input-type=module <<'JS'
