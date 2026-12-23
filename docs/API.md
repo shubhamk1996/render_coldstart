@@ -1,6 +1,6 @@
 # SDK reference
 
-Import from `./src/index.js` in a source checkout. The TypeScript declarations are in `src/index.d.ts`.
+Import from `./src/index.js` in a source checkout; after npm publication, import from `api-health-monitor`. The TypeScript declarations are in `src/index.d.ts`.
 
 | Export | Contract |
 |---|---|
@@ -9,7 +9,7 @@ Import from `./src/index.js` in a source checkout. The TypeScript declarations a
 | createReliabilityChecker(options?) | Returns async check(endpoint, {signal}?) |
 | createHealthStats() | Returns record(result, now?) and get(id) |
 | createHealthMonitor(endpoints, options?) | Returns start, stop, getStats(id) |
-| createWebhookNotifier(options) | Returns async notify(result, health), boolean delivery outcome |
+| createWebhookNotifier(options) | Returns async notify(result, health), true only when a notification is successfully delivered |
 | createEndpointMonitor(endpoints, options?) | Health monitor with optional webhook and onResult |
 
 ## Reliability and scheduling
