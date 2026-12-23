@@ -5,13 +5,14 @@ export function createWebhookNotifier({url,timeoutMs=5000,fetchImpl=globalThis.f
  const states=new Map();
  return async function notify(result,health){
    const previous=states.get(result.id);
-   states.set(result.id,result.ok);
-   if(previous===result.ok||(previous===undefined&&result.ok))return false;
+   if(previous===result.ok)return false;
+   if(previous===undefined&&result.ok){states.set(result.id,true);return false;}
    const event=result.ok?'recovery':'downtime';
    try{
      const response=await fetchImpl(target.href,{method:'POST',redirect:'manual',headers:{'content-type':'application/json'},body:JSON.stringify({event,result,health}),signal:AbortSignal.timeout(timeoutMs)});
      if(response.body)await response.body.cancel();
      if(!response.ok)throw new Error('Webhook HTTP '+response.status);
+     states.set(result.id,result.ok);
      return true;
    }catch(error){try{await onError(error,event,result.id)}catch{}return false}
  };
