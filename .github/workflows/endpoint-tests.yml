@@ -1,14 +1,14 @@
 name: Endpoint tests
 on:
   push:
-    branches: [development/endpoint-monitor-batch4]
+    branches: [development/endpoint-monitor-batch4, development/endpoint-monitor-batch5]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -23,3 +23,6 @@ jobs:
       - run: node test/benchmark.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm audit --omit=dev --audit-level=low
+
+      - run: npm pack --dry-run --json
+      - run: bash test/package-acceptance.sh
