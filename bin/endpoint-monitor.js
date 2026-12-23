@@ -5,7 +5,7 @@ import {createHealthMonitor} from '../src/health-monitor.js';
 import {validateEndpoints} from '../src/monitor.js';
 import {createReliabilityChecker} from '../src/reliability.js';
 
-const help='Usage: api-health-monitor <watch|check|validate> --config <file> [--json]';
+const help='Usage: api-health-monitor-kit <watch|check|validate> --config <file> [--json]';
 async function main(){
  const {values,positionals}=parseArgs({allowPositionals:true,options:{config:{type:'string',short:'c'},json:{type:'boolean'},help:{type:'boolean',short:'h'}}});
  if(values.help){console.log(help);return}
