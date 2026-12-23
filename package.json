@@ -1,14 +1,60 @@
 {
-  "name": "render_project",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "api-health-monitor",
+  "version": "0.1.0",
+  "description": "Zero-dependency HTTP API health monitoring with uptime tracking, retries, CLI, TypeScript and webhook alerts",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "api-health-monitor": "./bin/endpoint-monitor.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "examples",
+    "docs",
+    "index.js",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "SECURITY-NOTES.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test test/*.test.js",
     "start": "node index.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "api-health-monitor",
+    "api-monitoring",
+    "endpoint-monitor",
+    "uptime-monitor",
+    "health-check",
+    "website-monitoring",
+    "downtime-alerts",
+    "response-time",
+    "webhook",
+    "nodejs",
+    "typescript",
+    "zero-dependencies"
+  ],
+  "author": "Shubham Kothavade",
   "license": "ISC",
-  "type": "module"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubhamk1996/render_coldstart.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shubhamk1996/render_coldstart/issues"
+  },
+  "homepage": "https://github.com/shubhamk1996/render_coldstart#readme"
 }
