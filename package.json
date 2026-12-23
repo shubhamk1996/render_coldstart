@@ -1,5 +1,5 @@
 {
-  "name": "api-health-monitor",
+  "name": "api-health-monitor-kit",
   "version": "0.1.0",
   "description": "Zero-dependency HTTP API health monitoring with uptime tracking, retries, CLI, TypeScript and webhook alerts",
   "type": "module",
@@ -12,7 +12,7 @@
     }
   },
   "bin": {
-    "api-health-monitor": "./bin/endpoint-monitor.js"
+    "api-health-monitor-kit": "./bin/endpoint-monitor.js"
   },
   "files": [
     "src",
@@ -34,7 +34,7 @@
     "start": "node index.js"
   },
   "keywords": [
-    "api-health-monitor",
+    "api-health-monitor-kit",
     "api-monitoring",
     "endpoint-monitor",
     "uptime-monitor",
