@@ -18,3 +18,5 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: node --test test/*.test.js
+      - run: npx --yes --package=typescript@5.9.3 tsc --noEmit --strict --module nodenext --target es2022 test/types.mts
+      - run: node test/benchmark.mjs
