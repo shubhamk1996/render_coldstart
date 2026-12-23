@@ -12,7 +12,7 @@
     }
   },
   "bin": {
-    "api-health-monitor-kit": "./bin/endpoint-monitor.js"
+    "api-health-monitor-kit": "bin/endpoint-monitor.js"
   },
   "files": [
     "src",
