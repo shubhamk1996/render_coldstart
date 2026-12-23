@@ -41,3 +41,7 @@ jobs:
       - name: Registry name check
         run: |
           node --input-type=module -e 'const r=await fetch("https://registry.npmjs.org/api-health-monitor"); console.log("Registry HTTP status:",r.status); if(r.status===404) console.log("Name not found; publication eligibility not guaranteed"); else if(r.ok) console.log("Name already exists; publication requires ownership or another name"); else process.exitCode=1;'
+
+      - name: Alternative registry names
+        run: |
+          node --input-type=module -e 'for(const name of ["api-health-monitor-js","api-health-monitor-lite","api-health-monitor-kit","http-api-health-monitor","api-healthcheck-monitor"]){const r=await fetch("https://registry.npmjs.org/"+name); console.log(name,r.status); if(![200,404].includes(r.status))process.exitCode=1;}'
