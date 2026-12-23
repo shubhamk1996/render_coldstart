@@ -26,6 +26,14 @@ monitor.start();
 process.once('SIGINT', () => monitor.stop());
 ```
 
+## Documentation
+
+- [CLI and configuration reference](docs/CLI.md)
+- [JavaScript and TypeScript API reference](docs/API.md)
+- [JavaScript example](examples/sdk.mjs)
+- [TypeScript example](examples/sdk.mts)
+- [Example configuration](examples/config.json)
+
 ## Testing and security
 
 Run `npm test` and `npm audit --omit=dev --audit-level=low`. Only monitor endpoints you are authorized to access. Redirects are not followed. Uptime is sample-based; webhooks are best effort. See [security notes](SECURITY-NOTES.md), [security policy](SECURITY.md), and [contributing](CONTRIBUTING.md).
