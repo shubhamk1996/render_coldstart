@@ -11,3 +11,5 @@ export function createHealthStats():{record(result:Pick<CheckResult,'id'|'ok'|'r
 export function createHealthMonitor(endpoints:Endpoint[],options?:MonitorOptions):HealthMonitor;
 export function createEndpointMonitor(endpoints:Endpoint[],options?:MonitorOptions&{webhook?:WebhookOptions}):HealthMonitor;
 export function createWebhookNotifier(options:WebhookOptions):(result:CheckResult,health:HealthStats)=>Promise<boolean>;
+export interface BasicCheckResult {id:string;ok:boolean;status:number|null}
+export function createMonitor(endpoints:Endpoint[],options?:{fetchImpl?:typeof fetch;onResult?:(result:BasicCheckResult)=>void|Promise<void>}):{start():void;stop():void};
