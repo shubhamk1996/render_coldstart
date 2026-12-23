@@ -1,4 +1,4 @@
-# Endpoint monitoring toolkit
+# api-health-monitor
 
 A dependency-free Node.js toolkit for monitoring authorized HTTP(S) endpoints. Includes multi-endpoint scheduling, retries, response-time metrics, sample-based uptime, CLI commands, JavaScript and TypeScript APIs, and best-effort webhook notifications.
 
@@ -14,6 +14,10 @@ node bin/endpoint-monitor.js watch --config examples/config.json
 ```
 
 `check` exits 1 when any endpoint is unhealthy and 2 on configuration or execution errors. Stop watch with Ctrl+C. No npm registry release is claimed.
+
+## npm installation (planned release)
+
+After publication, install with `npm install api-health-monitor` and import from `api-health-monitor`. For CLI use, install globally with `npm install -g api-health-monitor`, then run `api-health-monitor watch --config config.json`. The package is not yet published; use the source checkout instructions above for now.
 
 ## SDK
 
