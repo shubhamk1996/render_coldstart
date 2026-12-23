@@ -1,4 +1,4 @@
-# api-health-monitor
+# api-health-monitor-kit
 
 A dependency-free Node.js toolkit for monitoring authorized HTTP(S) endpoints. Includes multi-endpoint scheduling, retries, response-time metrics, sample-based uptime, CLI commands, JavaScript and TypeScript APIs, and best-effort webhook notifications.
 
@@ -17,7 +17,7 @@ node bin/endpoint-monitor.js watch --config examples/config.json
 
 ## npm installation (planned release)
 
-After publication, install with `npm install api-health-monitor` and import from `api-health-monitor`. For CLI use, install globally with `npm install -g api-health-monitor`, then run `api-health-monitor watch --config config.json`. The package is not yet published; use the source checkout instructions above for now.
+After publication, install with `npm install api-health-monitor-kit` and import from `api-health-monitor-kit`. For CLI use, install globally with `npm install -g api-health-monitor-kit`, then run `api-health-monitor-kit watch --config config.json`. The package is not yet published; use the source checkout instructions above for now.
 
 ## SDK
 
