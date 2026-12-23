@@ -13,10 +13,12 @@ jobs:
       matrix:
         node: [22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
-      - run: node --test test/*.test.js
+      - run: npm test
       - run: npx --yes --package=typescript@5.9.3 tsc --noEmit --strict --module nodenext --target es2022 test/types.mts
       - run: node test/benchmark.mjs
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: npm audit --omit=dev --audit-level=low
