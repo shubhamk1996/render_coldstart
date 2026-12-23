@@ -1,0 +1,15 @@
+{
+  "endpoints": [
+    {
+      "id": "example",
+      "url": "https://example.com",
+      "intervalMs": 60000,
+      "timeoutMs": 5000
+    }
+  ],
+  "reliability": {
+    "retries": 2,
+    "baseDelayMs": 250,
+    "maxDelayMs": 5000
+  }
+}

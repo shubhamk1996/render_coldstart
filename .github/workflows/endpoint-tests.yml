@@ -1,0 +1,44 @@
+name: Endpoint tests
+on:
+  push:
+    branches: [development/endpoint-monitor-batch4, development/endpoint-monitor-batch5]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: npx --yes --package=typescript@5.9.3 tsc --noEmit --strict --module nodenext --target es2022 test/types.mts
+      - run: node test/benchmark.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm audit --omit=dev --audit-level=low
+
+      - run: npm pack --dry-run --json
+      - run: bash test/package-acceptance.sh
+
+      - name: Release privacy checks
+        run: |
+          set -euo pipefail
+          git fetch origin main backup/original-main-20261223
+          git ls-files | grep -Ei '(^|/)(\.env($|\.)|.*\.(pem|key|p12|pfx)$)' && exit 1 || test "$?" = 1
+          if git grep -IlE 'onrender\.com|-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[A-Z0-9]{16}' -- src bin examples docs index.js package.json README.md; then exit 1; fi
+          echo 'CURRENT PACKAGE PRIVACY PATTERN CHECK PASS'
+          if git log --all -G '-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[A-Z0-9]{16}' --format='%H' | grep -q .; then echo 'Historical credential pattern requires review'; exit 1; fi
+          echo 'HISTORY LIMITED PATTERN CHECK PASS'
+      - name: Registry name check
+        run: |
+          node --input-type=module -e 'const r=await fetch("https://registry.npmjs.org/api-health-monitor-kit"); console.log("Registry HTTP status:",r.status); if(r.status===404) console.log("Name not found; publication eligibility not guaranteed"); else if(r.ok) console.log("Name already exists; publication requires ownership or another name"); else process.exitCode=1;'
+
